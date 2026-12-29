@@ -18,8 +18,12 @@ jobs:
         with:
           flutter-version: '3.24.0'
           channel: 'stable'
+      - name: Verify main.dart before create
+        run: grep -q "BitunixApp" lib/main.dart
       - name: Generate Android files
         run: flutter create --platforms=android --project-name bitunix_tracker .
+      - name: Verify main.dart after create
+        run: grep -q "BitunixApp" lib/main.dart
       - name: Add Internet Permission
         run: sed -i 's/<application/<uses-permission android:name="android.permission.INTERNET" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
       - run: flutter pub get
